@@ -1,7 +1,10 @@
-﻿namespace ClientLibrary.Models.Cart
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ClientLibrary.Models.Cart
 {
     public class CreateAchieve : ProcessCart
     {
-        public string UserId { get; set; }
+        [Required]
+        public string UserId { get; set; } = string.Empty;
     }
 }
