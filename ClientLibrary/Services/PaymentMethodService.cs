@@ -1,7 +1,6 @@
 ﻿using ClientLibrary.Helper;
 using ClientLibrary.Models;
 using ClientLibrary.Models.Cart;
-using System.Reflection.Metadata;
 
 namespace ClientLibrary.Services
 {
@@ -9,7 +8,7 @@ namespace ClientLibrary.Services
     {
         public async Task<IEnumerable<GetPaymentMethod>> GetPaymentMethods()
         {
-            var client = HttpClient.GetPublicClient();
+            var client = httpClient.GetPublicClient();
             var apiCall = new ApiCall
             {
                 Route = Constant.Payment.GetAll,
