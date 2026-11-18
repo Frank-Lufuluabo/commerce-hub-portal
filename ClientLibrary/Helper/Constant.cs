@@ -14,10 +14,11 @@
         public static class Category
         {
             public const string GetAll = "category/all";
-            public const string Get = "categor/single";
-            public const string Add = "categor/add";
-            public const string Update = "categor/update";
-            public const string Delete = "categor/delete";
+            public const string Get = "category/single";
+            public const string Add = "category/add";
+            public const string Update = "category/update";
+            public const string Delete = "category/delete";
+            public const string GetProductsByCategory = "category/products-by-category";
         }
 
         public static class Authentication
@@ -50,7 +51,7 @@
 
         public static class Payment
         {
-            public static string GetAll = "payment/methods";
+            public const string GetAll = "payment/methods";
         }
 
         public static class Cart
