@@ -4,6 +4,7 @@ using ClientLibrary.Helper;
 using ClientLibrary.Services;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using NetcodeHub.Packages.Components.DataGrid;
 using NetcodeHub.Packages.WebAssembly.Storage.Cookie;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
