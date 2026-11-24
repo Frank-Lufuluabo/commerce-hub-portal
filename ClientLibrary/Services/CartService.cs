@@ -35,7 +35,7 @@ namespace ClientLibrary.Services
                 Id = null!,
                 Model = achieves
             };
-            var result = await apiHelper.ApiCallTypeCall<IEnumerable< Checkout>>(apiCallModel);
+            var result = await apiHelper.ApiCallTypeCall<IEnumerable<CreateAchieve>>(apiCallModel);
             if (result == null)
                 return apiHelper.ConnectionError();
             else
