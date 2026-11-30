@@ -1,5 +1,38 @@
-﻿<h3>CategoryPage</h3>
+﻿@using ClientLibrary.Models
+@layout AdminLayout
 
 @code {
+    bool ShowDialog = false;
+    NetcodeHubToast? ToastComponent;
+    IEnumerable<GetCategory> Categories = [];
+    CreateCategory Category = new();
+    protected override async Task OnInitializedAsync() => await GetCategories();
+    async Task GetCategories() => Categories = await categoryService.GetAllAsync();
+    void AddCategory() => ShowDialog = true;
+    void Cancel() => ShowDialog = false;
+    async Task DeleteCategory(Guid id)
+    {
+        var result = await categoryService.DeleteAsync(id);
+        if (result.Success)
+            await GetCategories();
 
+        await ShowToast(result, "Delete_category");
+    }
+
+    async Task SaveCategory()
+    {
+        var result = await categoryService.AddAsync(Category);
+        if (result.Success)
+            await GetCategories();
+
+        await ShowToast(result, "Add-Category");
+    }
+
+    async Task ShowToast(ServiceResponse result, string title)
+    {
+        if (result.Success)
+            await ToastComponent!.ShowSuccessToast(result.Message, title);
+        else
+            await ToastComponent!.ShowErrorToast(result.Message, title);
+    }
 }
