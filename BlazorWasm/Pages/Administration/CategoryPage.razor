@@ -1,5 +1,80 @@
 ﻿@using ClientLibrary.Models
 @layout AdminLayout
+<div class="banner_section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card p-5 m-2">
+                    <div class="card-header text-center fs-3">Manage Categories</div>
+                    <div class="card-title">
+                        <button class="btn btn-outline-success btn-lg mt-0 float-end" @onclick="AddCategory">
+                            Add Category
+                        </button>
+                    </div>
+                    <div class="card-body" style="height:500px; overflow:auto">
+                        @if (Categories.Any())
+                        {
+                            <table classs="table table-striped">
+                                <thead>
+                                    <tr class="bg-light mb-5">
+                                        <th>Id</th>
+                                        <th>Name</th>
+                                        <th class="text-danger">Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @foreach (var cat in Categories)
+                                    {
+                                        <tr>
+                                            <td>@cat.Id</td>
+                                            <td>@cat.Name</td>
+                                            <td><i class="fa fa-trash text-danger buy_bt" @onclick="() => DeleteCategory(cat.Id)"></i></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info fw-bold text-center">No Category found</div>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+
+            @if (ShowDialog)
+            {
+                <NetcodeHubModal BootstrapClass="modalDialog border-success">
+                    <ContentTemplate>
+                        <div class="card">
+                            <div class="card-header">Add Category</div>
+                            <div class="card-body">
+                                <EditForm Model="Category" OnValidSubmit="SaveCategory">
+                                    <div class="form-group p-2">
+                                        <FloatingText @bind-Value="Category.Name" Label="Category Name" class="form-control" />
+                                        <button class="btn btn-primary mt-3" type="submit">Save Category</button>
+                                        <button class="btn btn-danger mt-3" @onclick="Cancel">Cancel</button>
+                                    </div>
+                                </EditForm>
+                            </div>
+                        </div>
+
+                    </ContentTemplate>
+                </NetcodeHubModal>
+            }
+
+        </div>
+    </div>
+</div>
+
+<NetcodeHubToast @ref="ToastComponent"
+                 Position="@ToastPosition.Bottom()"
+                 IconClass="bi bi-check"
+                 Persist="true"
+                 Duaration="4000" />
 
 @code {
     bool ShowDialog = false;
